@@ -1,0 +1,5 @@
+{
+  "name": "Utah Elite Tint & Detail",
+  "description": "Premium automotive window tinting and detailing services in Utah. Mobile and in-shop bookings with AI-powered consultations.",
+  "requestFramePermissions": ["geolocation"]
+}

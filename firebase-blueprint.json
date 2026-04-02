@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer service booking for tinting or detailing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string", "description": "For mobile services" },
+        "serviceType": { "type": "string", "enum": ["in-shop", "mobile"] },
+        "vehicle": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string", "enum": ["sedan", "suv", "truck", "luxury"] },
+            "make": { "type": "string" },
+            "model": { "type": "string" },
+            "year": { "type": "number" }
+          }
+        },
+        "tintLevel": { "type": "string", "description": "Percentage of tint" },
+        "services": { "type": "array", "items": { "type": "string" } },
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "technicianId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "email", "serviceType", "date", "time", "total", "status"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Available services (Tint, Ceramic, Detailing)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "basePrice": { "type": "number" },
+        "category": { "type": "string", "enum": ["tint", "ceramic", "detailing"] }
+      },
+      "required": ["name", "basePrice", "category"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Retail products for upsell",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "image": { "type": "string" }
+      },
+      "required": ["name", "price"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Application user profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "client", "technician"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": { "schema": "Booking", "description": "Service bookings" },
+    "/services/{serviceId}": { "schema": "Service", "description": "Available services" },
+    "/products/{productId}": { "schema": "Product", "description": "Retail products" },
+    "/users/{userId}": { "schema": "User", "description": "User profiles" }
+  }
+}
